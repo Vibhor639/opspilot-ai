@@ -178,6 +178,31 @@ export function AIInvestigations() {
                 {result.model && <span>Model: {result.model}</span>}
               </div>
 
+              <div className="ai-metrics-grid">
+                <div className="ai-metric-card">
+                  <span className="ai-metric-label">Specialist agents</span>
+                  <strong>{result.selected_agents.length}</strong>
+                  <small>Agents selected</small>
+                </div>
+                <div className="ai-metric-card">
+                  <span className="ai-metric-label">Recommendations</span>
+                  <strong>{result.recommended_actions.length}</strong>
+                  <small>Actionable findings</small>
+                </div>
+                <div className="ai-metric-card">
+                  <span className="ai-metric-label">Execution steps</span>
+                  <strong>{result.trace.length}</strong>
+                  <small>Trace events</small>
+                </div>
+                <div className="ai-metric-card">
+                  <span className="ai-metric-label">Safety status</span>
+                  <strong className={result.requires_human_approval ? 'ai-metric-warning' : 'ai-metric-safe'}>
+                    {result.requires_human_approval ? 'Approval' : 'Read-only'}
+                  </strong>
+                  <small>{result.requires_human_approval ? 'Review required' : 'No changes executed'}</small>
+                </div>
+              </div>
+
               <div className="ai-answer">
                 <h4>Analysis</h4>
                 <p>{result.answer}</p>
@@ -230,8 +255,11 @@ export function AIInvestigations() {
                 </div>
               </div>
 
-              <div className="ai-trace">
-                <h4><Activity size={17} /> Agent execution trace</h4>
+              <details className="ai-trace" open={false}>
+                <summary className="ai-trace-summary">
+                  <span><Activity size={17} /> Agent execution trace</span>
+                  <span className="ai-trace-count">{result.trace.length} steps</span>
+                </summary>
                 {result.trace.map((item, index) => (
                   <div className="ai-trace-item" key={`${item.agent}-${index}`}>
                     <div className="ai-trace-marker">
@@ -247,7 +275,7 @@ export function AIInvestigations() {
                     </div>
                   </div>
                 ))}
-              </div>
+              </details>
 
               <div className="ai-thread-id">
                 <span>Thread ID: {result.thread_id}</span>
